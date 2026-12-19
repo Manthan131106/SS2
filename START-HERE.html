@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Log Investigation - EdVyro project pack</title>
+<style>
+:root{--ink:#20152b;--copy:#4f5869;--accent:#6d28d9;--soft:#f4effc;--line:#e4dcef}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8fd;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(860px,calc(100% - 28px));margin:28px auto 56px}
+header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+header svg{width:46px;height:46px;flex:none}
+header span{font-weight:800;color:#4c1d95;letter-spacing:.01em}
+article{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+p,li,td{color:var(--copy)}
+strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{padding:6px 11px;border-radius:999px;background:var(--soft);color:#4c1d95;font-weight:700;font-size:.85rem}
+.brief{background:var(--soft);border-radius:16px;padding:4px 20px;border-left:4px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:38%;word-break:break-word}
+code{font:600 .86rem ui-monospace,Consolas,monospace;color:#3b0764}
+ol,ul{padding-left:22px} li{margin:6px 0}
+.checklist li::marker{content:"\2610  ";color:var(--accent)}
+.submit{border:2px solid var(--accent);border-radius:16px;padding:6px 20px}
+footer{margin-top:22px;font-size:.85rem;color:#6b7280}
+footer a,article a{color:var(--accent)}
+@media print{body{background:#fff}main{width:100%;margin:0}article{border:0;padding:0}h2{break-after:avoid}}
+</style></head>
+<body><main>
+<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="#1364d8"><path d="M3 10.417c0-3.198 0-4.797.378-5.335c.377-.537 1.88-1.052 4.887-2.081l.573-.196C10.405 2.268 11.188 2 12 2s1.595.268 3.162.805l.573.196c3.007 1.029 4.51 1.544 4.887 2.081C21 5.62 21 7.22 21 10.417v1.574c0 5.638-4.239 8.375-6.899 9.536C13.38 21.842 13.02 22 12 22s-1.38-.158-2.101-.473C7.239 20.365 3 17.63 3 11.991z" opacity=".5"/><path d="M13.5 15a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1.401A2.999 2.999 0 0 1 12 8a3 3 0 0 1 1.5 5.599z"/></g></svg>
+<span>EdVyro project pack</span></header>
+<article>
+<div class="eyebrow">Cyber Security &middot; Task 3</div>
+<h1>Security Log Investigation</h1>
+<p>Analyze a synthetic authentication log to identify suspicious behavior and reconstruct a likely incident timeline.</p>
+<div class="chips"><span>Beginner-friendly</span><span>4–6 hours</span><span>15 files</span><span>Pack 2026.12</span></div>
+<h2>The brief</h2>
+<div class="brief"><p>On 18 November a Vidyanta faculty member (fictional) reported an "export complete" email for a report they never ran. Two other users had already raised odd tickets. The IT office exported three days of login events from the website, the mobile app and the single sign-on system, and handed them to you <strong>exactly as the systems wrote them</strong>: three time formats, three vocabularies, ports and proxies in the address field, duplicate lines.</p><p>Normalise the data, decide what normal looks like, write detection rules, and reconstruct what happened. Some alarming patterns have innocent explanations; some quiet ones do not. Your report must say which is which, and how sure you are.</p><p>Defensive practice only: work on your own computer or virtual machine, never scan or test systems you do not own, and keep real names, passwords and personal data out of everything you submit.</p></div>
+<h2>What is in this pack</h2>
+<table><tr><td><code>data/auth-events.csv</code></td><td>4,071 raw login events from three systems over three days (16-18 Nov 2026), uncleaned on purpose.</td></tr><tr><td><code>data/warm-up-sample.csv</code></td><td>12 clean rows to practise on before the big file.</td></tr><tr><td><code>data/accounts.csv</code></td><td>All 1,525 accounts: role, programme or department, MFA. IDs only, no names.</td></tr><tr><td><code>data/ip-context.csv</code></td><td>What each address range is: campus Wi-Fi, home, mobile, hosting, VPN.</td></tr><tr><td><code>data/change-calendar.csv</code></td><td>Approved changes in the period (check these before calling anything an attack).</td></tr><tr><td><code>data/helpdesk-tickets.csv</code></td><td>What users reported to the helpdesk.</td></tr><tr><td><code>notebooks/investigation-starter.ipynb</code></td><td>Notebook route: normalising functions with checks, a baseline, one finished rule and the rest to write.</td></tr><tr><td><code>investigation-workbook.xlsx</code></td><td>Spreadsheet route: every event with partly finished normalising formulas, maps, rules, timeline and accounts sheets.</td></tr><tr><td><code>guides/log-sources.md</code></td><td>Read first: each source&#x27;s formats, codes, the controls in place and known quirks.</td></tr><tr><td><code>guides/detection-patterns.md</code></td><td>Brute force, spraying, stuffing, success after failures and unusual access, with starter thresholds.</td></tr><tr><td><code>guides/timeline-and-evidence.md</code></td><td>Building the timeline and marking evidence, assumptions and unknowns.</td></tr><tr><td><code>templates/incident-report-template.docx</code></td><td>The incident report: summary, timeline, rules, affected accounts, impact, containment and logging improvements.</td></tr><tr><td><code>examples/worked-example-mini-log.md</code></td><td>The whole method on a 16-line log from a different app.</td></tr><tr><td><code>how-to-submit.md</code></td><td>What to hand in for each route.</td></tr><tr><td><code>checklist.md</code></td><td>Tick these off before you submit.</td></tr></table>
+<h2>Start here: your first hour</h2>
+<ol><li>Read <code>guides/log-sources.md</code>, then try the 12-row <code>data/warm-up-sample.csv</code>.</li><li>Choose a route: <code>notebooks/investigation-starter.ipynb</code> (Python) or <code>investigation-workbook.xlsx</code>.</li><li>Normalise times to UTC, accounts, addresses and the three vocabularies; remove exact duplicates.</li><li>Look at normal first: logins per hour and the usual failure rate. Then run the rules in <code>guides/detection-patterns.md</code>.</li><li>Check every hit against the change calendar and helpdesk tickets before you write the timeline and the report.</li></ol>
+<h2>Passing checklist</h2>
+<p>The reviewer checks each of these. Tick them off before you submit.</p>
+<ul class="checklist"><li>Normalize timestamps, IPs, accounts, actions, and result fields.</li><li>Define detection rules for spraying, brute force, and unusual access.</li><li>Create a timeline and separate evidence from assumptions.</li><li>Put your work and a short explanation in one public or view-only link.</li></ul>
+<h2>What strong work looks like</h2>
+<ul><li>All three time formats converted correctly (the 02:05 IST spray is still 16 Nov in UTC).</li><li>Rules with thresholds and windows, and hits explained one by one, including the false positives.</li><li>A timeline in UTC with IST beside it, every line marked evidence, assumption or unknown.</li><li>Affected accounts with the action each needs, including what a password reset does not fix.</li><li>Concrete logging improvements based on what the data could not tell you.</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>Treating sso times as UTC, or ignoring the +05:30 offset.</li><li>Counting duplicate lines as extra attempts.</li><li>Calling the exam-time login rush or the planned password rotation an attack.</li><li>Stopping at "password spraying happened" without asking what the attacker did next.</li><li>Writing assumptions as facts.</li><li>Adding names or invented personal details.</li></ul>
+<h2>Free tools that work for this task</h2><p>Python 3.10+ with pandas and Jupyter (or Google Colab), Excel, Google Sheets or LibreOffice Calc (pivot tables), Google Docs or Word (export to PDF).</p>
+<h2>What to submit</h2>
+<div class="submit"><p><strong>Deliverable:</strong> Investigation notebook or spreadsheet plus an incident report PDF.</p><p>Submit one public or view-only link. Put supporting files in the same repository, folder, or project page so one link is enough.</p>
+<p>Videos go on Google Drive shared as &ldquo;Anyone with the link&rdquo;. YouTube links are not accepted.</p></div>
+<footer><p>Every person, company, product and number in this pack is fictional and made by EdVyro for practice.
+You may use these files in your submission and your portfolio. Online guide for this task:
+<a href="https://edvyro.in/datasets/task-kits/cyber-security-task-3.html">https://edvyro.in/datasets/task-kits/cyber-security-task-3.html</a></p><p>Track icon: Solar Icons by 480 Design, CC BY 4.0.</p></footer>
+</article></main></body></html>
